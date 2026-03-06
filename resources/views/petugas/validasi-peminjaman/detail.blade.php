@@ -6,7 +6,7 @@
     @vite(['resources/css/app.css','resources/js/app.js'])
 </head>
 
-<body class="bg-[#EBF4F6] min-h-screen">
+<body class="bg-[#F5F3FF] min-h-screen">
 
 <div x-data="{ openModal: false }" class="py-10">
 
@@ -16,9 +16,8 @@
     <div class="flex items-center justify-between mb-8">
 
         <a href="{{ route('petugas.validasi-peminjaman.index') }}"
-           class="flex items-center gap-2 text-[#09637E] hover:text-[#088395] transition">
+           class="flex items-center gap-2 text-[#4436BA] hover:text-[#7E46CE] transition">
 
-            {{-- Arrow Back SVG --}}
             <svg xmlns="http://www.w3.org/2000/svg"
                  class="h-5 w-5"
                  fill="none"
@@ -47,19 +46,16 @@
         {{-- INFO --}}
         <div class="space-y-4 text-sm text-gray-700">
 
-            <h2 class="text-2xl font-bold text-[#09637E]">
+            <h2 class="text-2xl font-bold text-[#4436BA]">
                 {{ $peminjaman->buku->judul_buku }}
             </h2>
 
-            <div class="bg-[#EBF4F6] rounded-xl p-4 space-y-2">
+            <div class="bg-[#F3E8FF] rounded-xl p-4 space-y-2">
 
                 <p><strong>Peminjam:</strong> {{ $peminjaman->peminjam->nama }}</p>
                 <p><strong>Username:</strong> {{ $peminjaman->peminjam->username }}</p>
                 <p><strong>Jumlah Dipinjam:</strong> {{ $peminjaman->jumlah_dipinjam }}</p>
                 <p><strong>Stok Tersedia:</strong> {{ $peminjaman->buku->jumlah_buku }}</p>
-                <p><strong>Riwayat Terlambat:</strong> {{ $riwayatTerlambat }}x</p>
-
-                <hr class="my-3">
 
                 <p><strong>Tanggal Pinjam:</strong> {{ \Carbon\Carbon::parse($peminjaman->tanggal_pinjam)->format('d M Y') }}</p>
                 <p><strong>Tanggal Jatuh Tempo:</strong> {{ \Carbon\Carbon::parse($peminjaman->tanggal_jatuh_tempo)->format('d M Y') }}</p>
@@ -84,7 +80,7 @@
                     @method('PUT')
 
                     <button
-                        class="bg-[#09637E] hover:bg-[#088395] text-white px-6 py-2 rounded-lg transition shadow">
+                        class="bg-[#4436BA] hover:bg-[#7E46CE] text-white px-6 py-2 rounded-lg transition shadow">
                         Setujui
                     </button>
                 </form>
@@ -104,7 +100,7 @@
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl p-6"
          @click.away="openModal = false">
 
-        <h3 class="text-lg font-semibold text-[#09637E] mb-4">
+        <h3 class="text-lg font-semibold text-[#4436BA] mb-4">
             Alasan Penolakan
         </h3>
 
@@ -117,7 +113,9 @@
                       required
                       rows="4"
                       placeholder="Tuliskan alasan penolakan..."
-                      class="w-full border border-[#7AB2B2] rounded-lg px-4 py-2 focus:ring-2 focus:ring-[#088395] focus:outline-none text-sm"></textarea>
+                      class="w-full border border-[#7E46CE]/40 rounded-lg px-4 py-2
+                             focus:ring-2 focus:ring-[#7E46CE]
+                             focus:outline-none text-sm"></textarea>
 
             <div class="flex justify-end gap-3 mt-5">
 

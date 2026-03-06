@@ -19,7 +19,7 @@ class VerifikasiBukuController extends Controller
 
     public function verify(Buku $buku) {
         $buku->update([
-            'status' => 'disetujui'
+            'status' => 'tersedia'
         ]);
 
         return redirect()->route('admin.verifikasi-buku.index');

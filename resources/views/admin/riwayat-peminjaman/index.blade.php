@@ -1,44 +1,51 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-[#09637E] leading-tight">
+            <h2 class="text-2xl font-bold text-[#4436BA]">
                 Data Riwayat Peminjaman
             </h2>
 
             <a href="{{ route('admin.riwayat-peminjaman.export', ['search' => $search]) }}"
-               class="bg-[#09637E] hover:bg-[#088395] text-white px-5 py-2 rounded-lg shadow transition">
+               class="bg-[#4436BA] hover:bg-[#7E46CE]
+                      text-white px-6 py-2 rounded-xl
+                      shadow-sm transition">
                 Export Excel
             </a>
         </div>
     </x-slot>
 
-    <div class="py-10 bg-[#EBF4F6] min-h-screen">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="min-h-screen bg-[#F5F3FF] py-8">
+        <div class="max-w-7xl mx-auto px-6 space-y-6">
 
             {{-- Search --}}
-            <div class="mb-6">
+            <div>
                 <form method="GET" action="{{ route('admin.riwayat-peminjaman') }}">
                     <div class="flex gap-3">
                         <input type="text"
                                name="search"
                                value="{{ $search }}"
                                placeholder="Cari judul buku / nama peminjam..."
-                               class="w-full rounded-lg border border-[#7AB2B2] px-4 py-2 focus:ring-2 focus:ring-[#088395] focus:outline-none text-sm">
+                               class="w-full rounded-xl border border-gray-300
+                                      px-4 py-2 text-sm
+                                      focus:ring-2 focus:ring-[#7E46CE]
+                                      focus:outline-none">
 
-                        <button class="bg-[#09637E] hover:bg-[#088395] text-white px-6 py-2 rounded-lg shadow">
+                        <button class="bg-[#4436BA] hover:bg-[#7E46CE]
+                                       text-white px-6 py-2 rounded-xl
+                                       shadow-sm transition">
                             Cari
                         </button>
                     </div>
                 </form>
             </div>
 
-            {{-- Table --}}
-            <div class="bg-white shadow-xl rounded-2xl overflow-hidden">
+            {{-- Table Card --}}
+            <div class="bg-white rounded-3xl shadow-sm overflow-hidden">
 
                 <table class="min-w-full text-sm text-gray-700">
 
-                    <thead class="bg-[#09637E] text-white">
-                        <tr>
+                    <thead class="bg-[#7E46CE]">
+                        <tr class="text-white">
                             <th class="px-6 py-3 text-left">Buku</th>
                             <th class="px-6 py-3 text-left">Peminjam</th>
                             <th class="px-6 py-3 text-left">Tanggal Pinjam</th>
@@ -50,31 +57,38 @@
                     <tbody class="divide-y divide-gray-100">
 
                         @forelse($riwayat as $item)
-                            <tr class="hover:bg-gray-50">
+                            <tr class="hover:bg-[#F5F3FF] transition">
 
-                                <td class="px-6 py-4">
+                                {{-- Buku --}}
+                                <td class="px-6 py-5 font-medium text-[#4436BA]">
                                     {{ $item->buku->judul_buku }}
                                 </td>
 
-                                <td class="px-6 py-4">
-                                    <div class="font-medium">
+                                {{-- Peminjam --}}
+                                <td class="px-6 py-5">
+                                    <div class="font-medium text-gray-800">
                                         {{ $item->peminjam->nama }}
                                     </div>
-                                    <div class="text-xs text-gray-500">
+                                    <div class="text-xs text-gray-400">
                                         {{ $item->peminjam->username }}
                                     </div>
                                 </td>
 
-                                <td class="px-6 py-4">
+                                {{-- Tanggal Pinjam --}}
+                                <td class="px-6 py-5 text-gray-600">
                                     {{ \Carbon\Carbon::parse($item->tanggal_pinjam)->format('d M Y') }}
                                 </td>
 
-                                <td class="px-6 py-4">
+                                {{-- Tanggal Kembali --}}
+                                <td class="px-6 py-5 text-gray-600">
                                     {{ \Carbon\Carbon::parse($item->tanggal_kembali)->format('d M Y') }}
                                 </td>
 
-                                <td class="px-6 py-4">
-                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                {{-- Status --}}
+                                <td class="px-6 py-5">
+                                    <span class="bg-green-100 text-green-700
+                                                 px-3 py-1 rounded-full
+                                                 text-xs font-semibold">
                                         Dikembalikan
                                     </span>
                                 </td>
@@ -82,7 +96,8 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center py-10 text-gray-500">
+                                <td colspan="5"
+                                    class="text-center py-12 text-gray-400">
                                     Data riwayat belum tersedia.
                                 </td>
                             </tr>
@@ -94,7 +109,7 @@
             </div>
 
             {{-- Pagination --}}
-            <div class="mt-6">
+            <div class="mt-8">
                 {{ $riwayat->links() }}
             </div>
 

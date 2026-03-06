@@ -1,18 +1,18 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-[#09637E] leading-tight">
+            <h2 class="font-semibold text-xl text-[#6D28D9] leading-tight">
                 Data Riwayat Peminjaman
             </h2>
 
             <a href="{{ route('petugas.riwayat-peminjaman.export', ['search' => $search]) }}"
-                class="bg-[#09637E] hover:bg-[#088395] text-white px-5 py-2 rounded-lg shadow transition">
+                class="bg-[#6D28D9] hover:bg-[#5B21B6] text-white px-5 py-2 rounded-lg shadow transition">
                 Export Excel
             </a>
         </div>
     </x-slot>
 
-    <div class="py-10 bg-[#EBF4F6] min-h-screen">
+    <div class="py-10 bg-[#F3E8FF] min-h-screen">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             {{-- Search --}}
@@ -21,9 +21,10 @@
                     <div class="flex gap-3">
                         <input type="text" name="search" value="{{ $search }}"
                             placeholder="Cari judul buku / nama peminjam..."
-                            class="w-full rounded-lg border border-[#7AB2B2] px-4 py-2 focus:ring-2 focus:ring-[#088395] focus:outline-none text-sm">
+                            class="w-full rounded-lg border border-[#C4B5FD] px-4 py-2
+                                   focus:ring-2 focus:ring-[#8B5CF6] focus:outline-none text-sm">
 
-                        <button class="bg-[#09637E] hover:bg-[#088395] text-white px-6 py-2 rounded-lg shadow">
+                        <button class="bg-[#6D28D9] hover:bg-[#5B21B6] text-white px-6 py-2 rounded-lg shadow">
                             Cari
                         </button>
                     </div>
@@ -35,7 +36,7 @@
 
                 <table class="min-w-full text-sm text-gray-700">
 
-                    <thead class="bg-[#09637E] text-white">
+                    <thead class="bg-[#6D28D9] text-white">
                         <tr>
                             <th class="px-6 py-3 text-left">Buku</th>
                             <th class="px-6 py-3 text-left">Peminjam</th>
@@ -48,12 +49,10 @@
                     <tbody class="divide-y divide-gray-100">
 
                         @forelse($riwayat as $item)
-                        <tr class="hover:bg-gray-50">
+                        <tr class="hover:bg-purple-50 transition">
 
                             <td class="px-6 py-4">
-                                <div class="flex items-center gap-3">
-                                    <span>{{ $item->buku->judul_buku }}</span>
-                                </div>
+                                <span>{{ $item->buku->judul_buku }}</span>
                             </td>
 
                             <td class="px-6 py-4">
@@ -71,19 +70,19 @@
 
                             <td class="px-6 py-4">
                                 {{ $item->tanggal_kembali
-        ? \Carbon\Carbon::parse($item->tanggal_kembali)->format('d M Y')
-        : '-' }}
+                                    ? \Carbon\Carbon::parse($item->tanggal_kembali)->format('d M Y')
+                                    : '-' }}
                             </td>
 
                             <td class="px-6 py-4">
                                 @if($item->status == 'dikembalikan')
-                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
-                                    Dikembalikan
-                                </span>
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                        Dikembalikan
+                                    </span>
                                 @else
-                                <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">
-                                    Ditolak
-                                </span>
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-semibold">
+                                        Ditolak
+                                    </span>
                                 @endif
                             </td>
 

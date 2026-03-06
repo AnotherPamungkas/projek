@@ -1,12 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-[#09637E] leading-tight">
+            <h2 class="font-semibold text-xl text-[#4436BA] leading-tight">
                 Manajemen Data Ulasan
             </h2>
 
             <a href="{{ route('petugas.data-ulasan.export') }}"
-                class="inline-flex items-center gap-2 bg-[#09637E] hover:bg-[#088395] text-white px-5 py-2 rounded-lg shadow transition">
+                class="inline-flex items-center gap-2 bg-[#4436BA] hover:bg-[#7E46CE] text-white px-5 py-2 rounded-lg shadow transition">
 
                 {{-- Icon Export --}}
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
@@ -20,7 +20,7 @@
         </div>
     </x-slot>
 
-    <div class="py-10 bg-[#EBF4F6] min-h-screen">
+    <div class="py-10 bg-[#F5F3FF] min-h-screen">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
 
             <div x-data="{ openImage: false, imageUrl: '' }">
@@ -37,7 +37,7 @@
 
                         <table class="min-w-full text-sm text-gray-700">
 
-                            <thead class="bg-[#09637E] text-white text-sm">
+                            <thead class="bg-[#7E46CE] text-white text-sm">
                                 <tr>
                                     <th class="px-6 py-3 text-left font-medium">Buku</th>
                                     <th class="px-6 py-3 text-left font-medium">Peminjam</th>
@@ -50,19 +50,18 @@
                             <tbody class="divide-y divide-gray-100">
 
                                 @forelse($ulasan as $item)
-                                <tr class="hover:bg-gray-50 transition">
+                                <tr class="hover:bg-[#F5F3FF] transition">
 
                                     {{-- Buku --}}
                                     <td class="px-6 py-4">
                                         <div class="flex items-center gap-3">
 
-                                            {{-- Thumbnail kecil --}}
                                             <img src="{{ asset('storage/cover-buku/'.$item->buku->cover) }}"
                                                 class="w-16 h-20 object-cover rounded cursor-pointer hover:scale-105 transition shadow-sm"
                                                 @click="
-                                            imageUrl = '{{ asset('storage/cover-buku/'.$item->buku->cover) }}';
-                                            openImage = true
-                                         ">
+                                                    imageUrl = '{{ asset('storage/cover-buku/'.$item->buku->cover) }}';
+                                                    openImage = true
+                                                ">
 
                                             <div>
                                                 <p class="font-medium text-gray-800 text-sm">
@@ -85,7 +84,7 @@
                                     {{-- Rating --}}
                                     <td class="px-6 py-4">
                                         <span
-                                            class="inline-flex items-center gap-1 bg-[#EBF4F6] text-[#09637E] px-3 py-1 rounded-full text-xs font-semibold">
+                                            class="inline-flex items-center gap-1 bg-[#F3E8FF] text-[#4436BA] px-3 py-1 rounded-full text-xs font-semibold">
                                             ⭐ {{ $item->rating }}
                                         </span>
                                     </td>
@@ -123,7 +122,6 @@
                     <div class="relative bg-white rounded-2xl p-4 shadow-2xl max-w-md w-full"
                         @click.away="openImage = false">
 
-                        {{-- Close Button --}}
                         <button @click="openImage = false"
                             class="absolute top-3 right-3 text-gray-500 hover:text-gray-700">
                             ✕
@@ -135,7 +133,6 @@
                 </div>
 
             </div>
-
 
             {{-- Pagination --}}
             <div class="mt-6">

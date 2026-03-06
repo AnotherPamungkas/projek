@@ -1,46 +1,56 @@
 <x-app-layout>
     <x-slot name="header">
-        Manajemen Data Peminjam
+        <h2 class="text-2xl font-bold text-[#4436BA]">
+            Manajemen Data Peminjam
+        </h2>
     </x-slot>
 
-    <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div class="min-h-screen bg-[#F5F3FF] py-8">
+        <div class="max-w-7xl mx-auto px-6 space-y-6">
 
             {{-- Success Alert --}}
             @if(session('success'))
-                <div class="mb-4 bg-[#7AB2B2] text-white px-4 py-3 rounded-lg shadow">
+                <div class="bg-[#EDE9FE] border border-[#7E46CE]/30 text-[#4436BA] px-5 py-4 rounded-2xl shadow-sm">
                     {{ session('success') }}
                 </div>
             @endif
 
-            {{-- Card --}}
-            <div class="bg-white shadow-xl rounded-2xl p-6">
+            {{-- Card Container --}}
+            <div class="bg-white rounded-3xl shadow-sm p-8">
 
                 {{-- Top Action --}}
-                <div class="flex justify-between items-center mb-6">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+
+                    {{-- Search --}}
                     <form method="GET" class="flex gap-2">
                         <input type="text"
                                name="search"
                                value="{{ request('search') }}"
-                               placeholder="Cari nama..."
-                               class="border border-[#7AB2B2] rounded-lg px-4 py-2 focus:ring-2 focus:ring-[#088395] focus:outline-none">
+                               placeholder="Cari nama peminjam..."
+                               class="border border-gray-300 rounded-xl px-4 py-2
+                                      focus:ring-2 focus:ring-[#7E46CE] focus:outline-none">
 
-                        <button class="bg-[#09637E] text-white px-4 py-2 rounded-lg hover:bg-[#088395] transition">
+                        <button class="bg-[#4436BA] hover:bg-[#7E46CE]
+                                       text-white px-5 py-2 rounded-xl transition shadow-sm">
                             Cari
                         </button>
                     </form>
 
+                    {{-- Export --}}
                     <a href="{{ route('admin.data-peminjam.export') }}"
-                       class="bg-[#088395] text-white px-5 py-2 rounded-lg shadow hover:bg-[#09637E] transition">
+                       class="bg-[#4436BA] hover:bg-[#7E46CE]
+                              text-white px-6 py-2 rounded-xl shadow-sm transition">
                         Export Excel
                     </a>
+
                 </div>
 
                 {{-- Table --}}
                 <div class="overflow-x-auto">
                     <table class="min-w-full text-sm text-left">
-                        <thead class="bg-[#09637E] text-white">
-                            <tr>
+
+                        <thead>
+                            <tr class="text-gray-500 border-b border-gray-200">
                                 <th class="px-4 py-3">No</th>
                                 <th class="px-4 py-3">Nama</th>
                                 <th class="px-4 py-3">Email</th>
@@ -48,28 +58,35 @@
                                 <th class="px-4 py-3">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-200">
+
+                        <tbody class="divide-y divide-gray-100">
                             @forelse($dataPeminjam as $index => $peminjam)
-                                <tr class="hover:bg-[#EBF4F6] transition">
-                                    <td class="px-4 py-3">
+                                <tr class="hover:bg-[#F5F3FF] transition">
+                                    <td class="px-4 py-4">
                                         {{ $dataPeminjam->firstItem() + $index }}
                                     </td>
-                                    <td class="px-4 py-3 font-medium">
+
+                                    <td class="px-4 py-4 font-medium text-[#4436BA]">
                                         {{ $peminjam->nama }}
                                     </td>
-                                    <td class="px-4 py-3">
+
+                                    <td class="px-4 py-4">
                                         {{ $peminjam->email }}
                                     </td>
-                                    <td class="px-4 py-3">
+
+                                    <td class="px-4 py-4">
                                         {{ $peminjam->profil->nomor_telepon ?? '-' }}
                                     </td>
-                                    <td class="px-4 py-3">
+
+                                    <td class="px-4 py-4">
                                         <form method="POST"
                                               action="{{ route('admin.data-peminjam.destroy', $peminjam->id) }}"
                                               onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600 transition">
+
+                                            <button class="bg-red-500 hover:bg-red-600
+                                                           text-white px-4 py-1.5 rounded-lg transition text-xs">
                                                 Hapus
                                             </button>
                                         </form>
@@ -77,21 +94,23 @@
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="6" class="text-center py-6 text-gray-500">
+                                    <td colspan="5" class="text-center py-8 text-gray-400">
                                         Tidak ada data peminjam.
                                     </td>
                                 </tr>
                             @endforelse
                         </tbody>
+
                     </table>
                 </div>
 
                 {{-- Pagination --}}
-                <div class="mt-6">
+                <div class="mt-8">
                     {{ $dataPeminjam->links() }}
                 </div>
 
             </div>
+
         </div>
     </div>
 </x-app-layout>

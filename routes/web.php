@@ -34,7 +34,7 @@ use Illuminate\Support\Facades\Route;
 
 // landing page
 Route::get('/', function () {
-    return view('landing-page');
+    return redirect()->route('login');
 });
 
 // =======================
@@ -74,6 +74,12 @@ Route::middleware(['auth'])
         Route::get('/data-kategori/edit/{id}', [DataKategoriController::class, 'edit'])->name('admin.data-kategori.edit');
         Route::put('/data-kategori/update/{id}', [DataKategoriController::class, 'update'])->name('admin.data-kategori.update');
         Route::delete('/data-kategori/delete/{id}', [DataKategoriController::class, 'destroy'])->name('admin.data-kategori.destroy');
+
+        // Manajemen verifikasi buku
+        Route::get('/verifikasi-buku', [VerifikasiBukuController::class, 'index'])->name('admin.verifikasi-buku.index');
+        Route::get('/verifikasi-buku/detail/{buku}', [VerifikasiBukuController::class, 'detail'])->name('admin.verifikasi-buku.detail');
+        Route::post('/verifikasi-buku/verify/{buku}', [VerifikasiBukuController::class, 'verify'])->name('admin.verifikasi-buku.verify');
+        Route::post('/verifikasi-buku/reject/{buku}', [VerifikasiBukuController::class, 'reject'])->name('admin.verifikasi-buku.reject');
 
         // Manajemen data buku
         Route::get('/data-buku', [DataBukuController::class, 'index'])->name('admin.data-buku.index');

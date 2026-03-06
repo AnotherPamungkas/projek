@@ -1,40 +1,68 @@
 <x-app-layout>
     <x-slot name="header">
-        Edit Kategori
+        <div>
+            <h2 class="font-semibold text-xl text-[#594DC0] leading-tight">
+                Edit Kategori
+            </h2>
+            <p class="text-sm text-gray-500">
+                Perbarui nama kategori sesuai kebutuhan.
+            </p>
+        </div>
     </x-slot>
 
-    <div class="py-8">
-        <div class="max-w-xl mx-auto sm:px-6 lg:px-8">
+    <div class="py-10 bg-[#F4F2FF] min-h-screen">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
 
-            <div class="bg-white shadow-xl rounded-2xl p-6">
+            <div class="bg-white shadow-xl rounded-2xl overflow-hidden">
 
-                <form action="{{ route('admin.data-kategori.update', $kategori->id) }}" method="POST">
-                    @csrf
-                    @method('PUT')
+                {{-- Header Card --}}
+                <div class="bg-[#594DC0] px-8 py-5">
+                    <h3 class="text-white font-semibold text-lg">
+                        Form Edit Kategori
+                    </h3>
+                </div>
 
-                    <div class="mb-5">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">
-                            Nama Kategori
-                        </label>
-                        <input type="text"
-                               name="nama_kategori"
-                               value="{{ $kategori->nama_kategori }}"
-                               class="w-full border border-gray-300 rounded-lg px-4 py-2 focus:ring-2 focus:ring-[#088395] focus:outline-none"
-                               required>
-                    </div>
+                <div class="p-8">
+                    <form action="{{ route('admin.data-kategori.update', $kategori->id) }}"
+                          method="POST"
+                          class="space-y-6">
+                        @csrf
+                        @method('PUT')
 
-                    <div class="flex justify-end gap-3">
-                        <a href="{{ route('admin.data-kategori.index') }}"
-                           class="px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-lg transition">
-                            Kembali
-                        </a>
+                        <div>
+                            <label class="block text-sm font-medium mb-2 text-[#594DC0]">
+                                Nama Kategori
+                            </label>
+                            <input type="text"
+                                   name="nama_kategori"
+                                   value="{{ $kategori->nama_kategori }}"
+                                   class="w-full border border-purple-200 rounded-xl px-4 py-2.5
+                                          focus:ring-2 focus:ring-[#594DC0]
+                                          focus:border-[#594DC0]
+                                          focus:outline-none transition"
+                                   required>
+                        </div>
 
-                        <button class="px-5 py-2 bg-[#09637E] hover:bg-[#088395] text-white rounded-lg shadow transition">
-                            Update
-                        </button>
-                    </div>
+                        {{-- Actions --}}
+                        <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
 
-                </form>
+                            <a href="{{ route('admin.data-kategori.index') }}"
+                               class="px-5 py-2.5 rounded-xl border border-gray-300
+                                      text-gray-600 hover:bg-gray-100 transition">
+                                Kembali
+                            </a>
+
+                            <button
+                                class="bg-[#594DC0] hover:bg-[#4a3db3]
+                                       text-white px-6 py-2.5 rounded-xl
+                                       shadow transition">
+                                Update
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
 
             </div>
         </div>

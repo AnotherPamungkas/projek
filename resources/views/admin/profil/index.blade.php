@@ -1,22 +1,22 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-[#09637E] leading-tight">
+        <h2 class="font-semibold text-xl text-[#4436BA] leading-tight">
             Profil Saya
         </h2>
     </x-slot>
 
-    <div class="py-10 bg-[#EBF4F6] min-h-screen">
+    <div class="py-10 bg-white min-h-screen">
         <div class="max-w-5xl mx-auto px-6">
 
-            <div class="bg-white rounded-3xl shadow-md border border-[#7AB2B2]/30 p-8">
+            <div class="bg-white rounded-3xl shadow-md border border-[#7E46CE]/20 p-8">
 
                 <div class="flex justify-between items-center mb-8">
-                    <h1 class="text-2xl font-bold text-[#09637E]">
+                    <h1 class="text-2xl font-bold text-[#4436BA]">
                         Informasi Akun
                     </h1>
 
                     <a href="{{ route('profil-admin.edit') }}"
-                       class="bg-[#088395] hover:bg-[#09637E] text-white px-5 py-2 rounded-2xl transition">
+                       class="bg-[#4436BA] hover:bg-[#7E46CE] text-white px-5 py-2 rounded-2xl transition font-semibold">
                         Edit Profil
                     </a>
                 </div>

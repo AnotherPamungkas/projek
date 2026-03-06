@@ -1,104 +1,95 @@
-<nav x-data="{ open: false }" class="bg-[#09637E] shadow-lg">
+<aside class="w-64 min-h-screen bg-[#594DC0] text-white flex flex-col">
 
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="flex justify-between items-center h-16">
+    <!-- Logo -->
+    <div class="h-20 flex items-center px-6 border-b border-white/20">
+        <div class="flex items-center gap-3">
 
-            <!-- Logo -->
-            <div class="flex items-center space-x-3">
-                <span class="text-white text-lg font-bold tracking-wide">
-                    MyLibrary
-                </span>
+            <!-- Logo Circle -->
+            <div class="w-14 h-14 rounded-full flex items-center justify-center overflow-hidden">
+                <img src="{{ asset('images/logo-bookboo.png') }}" alt="BookBoo Logo" class="w-14 h-14 object-contain">
             </div>
 
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center space-x-8 text-sm font-medium">
-
-                <a href="{{ route('petugas.dashboard') }}" class="text-white/90 hover:text-white transition">
-                    Dashboard
-                </a>
-
-                <a href="{{ route('petugas.data-kategori.index') }}" class="text-white/90 hover:text-white transition">
-                    Data Kategori
-                </a>
-
-                <a href="{{ route('petugas.data-buku.index') }}" class="text-white/90 hover:text-white transition">
-                    Data Buku
-                </a>
-
-                <a href="{{ route('petugas.data-peminjaman.index') }}"
-                    class="text-white/90 hover:text-white transition">
-                    Peminjaman
-                </a>
-
-                <a href="{{ route('petugas.validasi-peminjaman.index') }}"
-                    class="text-white/90 hover:text-white transition">
-                    Validasi
-                </a>
-
-                <a href="{{ route('petugas.data-ulasan.index') }}" class="text-white/90 hover:text-white transition">
-                    Ulasan
-                </a>
-
-                <a href="{{ route('petugas.riwayat-peminjaman.index') }}"
-                    class="text-white/90 hover:text-white transition">
-                    Riwayat Peminjaman
-                </a>
-
-
-            </div>
-
-            <!-- User Dropdown -->
-            <div class="hidden md:block relative" x-data="{ userOpen: false }">
-
-                <button @click="userOpen = !userOpen"
-                    class="flex items-center gap-2 text-white text-sm hover:text-white/80 transition">
-
-                    <span>{{ Auth::user()->nama }}</span>
-
-                    <!-- Arrow -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transition-transform"
-                        :class="{ 'rotate-180': userOpen }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </button>
-
-                <!-- Dropdown -->
-                <div x-show="userOpen" x-transition @click.away="userOpen = false"
-                    class="absolute right-0 mt-3 w-44 bg-white rounded-xl shadow-xl overflow-hidden z-50">
-
-                    <a href="{{ route('profil-petugas.index') }}"
-                        class="block px-4 py-3 text-sm text-gray-700 hover:bg-[#EBF4F6] transition">
-                        Profil Saya
-                    </a>
-
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit"
-                            class="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition">
-                            Logout
-                        </button>
-                    </form>
-
-                </div>
-
-            </div>
-
-
-            <!-- Mobile -->
-            <button @click="open = !open" class="md:hidden text-white">
-                ☰
-            </button>
+            <!-- Web Name -->
+            <span class="text-lg font-semibold tracking-wide text-white">
+                BookBoo
+            </span>
 
         </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div x-show="open" class="md:hidden bg-[#088395] px-6 py-4 space-y-3 text-white text-sm">
-        <a href="{{ route('petugas.dashboard') }}">Dashboard</a>
-        <a href="{{ route('petugas.data-buku.index') }}">Buku</a>
-        <a href="{{ route('petugas.data-peminjaman.index') }}">Peminjaman</a>
-        <a href="{{ route('petugas.validasi-peminjaman.index') }}">Validasi</a>
-        <a href="{{ route('petugas.data-ulasan.index') }}">Ulasan</a>
-    </div>
+    <!-- Menu -->
+    <nav class="flex-1 px-4 py-6 space-y-2 text-sm font-medium">
 
-</nav>
+        <!-- Dashboard -->
+        <a href="{{ route('petugas.dashboard') }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+           {{ request()->routeIs('petugas.dashboard') ?
+           'bg-white text-[#594DC0] font-semibold' :
+           'hover:bg-[#4C42A6]' }}">
+            <x-heroicon-o-home class="w-5 h-5" />
+            Dashboard
+        </a>
+
+        <!-- Data Kategori -->
+        <a href="{{ route('petugas.data-kategori.index') }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+           {{ request()->routeIs('petugas.data-kategori.*') ?
+           'bg-white text-[#594DC0] font-semibold' :
+           'hover:bg-[#4C42A6]' }}">
+            <x-heroicon-o-tag class="w-5 h-5" />
+            Data Kategori
+        </a>
+
+        <!-- Data Buku -->
+        <a href="{{ route('petugas.data-buku.index') }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+           {{ request()->routeIs('petugas.data-buku.*') ?
+           'bg-white text-[#594DC0] font-semibold' :
+           'hover:bg-[#4C42A6]' }}">
+            <x-heroicon-o-book-open class="w-5 h-5" />
+            Data Buku
+        </a>
+
+        <!-- Peminjaman -->
+        <a href="{{ route('petugas.data-peminjaman.index') }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+           {{ request()->routeIs('petugas.data-peminjaman.*') ?
+           'bg-white text-[#594DC0] font-semibold' :
+           'hover:bg-[#4C42A6]' }}">
+            <x-heroicon-o-clipboard-document-list class="w-5 h-5" />
+            Peminjaman
+        </a>
+
+        <!-- Validasi -->
+        <a href="{{ route('petugas.validasi-peminjaman.index') }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+           {{ request()->routeIs('petugas.validasi-peminjaman.*') ?
+           'bg-white text-[#594DC0] font-semibold' :
+           'hover:bg-[#4C42A6]' }}">
+            <x-heroicon-o-check-badge class="w-5 h-5" />
+            Validasi
+        </a>
+
+        <!-- Ulasan -->
+        <a href="{{ route('petugas.data-ulasan.index') }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+           {{ request()->routeIs('petugas.data-ulasan.*') ?
+           'bg-white text-[#594DC0] font-semibold' :
+           'hover:bg-[#4C42A6]' }}">
+            <x-heroicon-o-star class="w-5 h-5" />
+            Ulasan
+        </a>
+
+        <!-- Riwayat -->
+        <a href="{{ route('petugas.riwayat-peminjaman.index') }}"
+           class="flex items-center gap-3 px-4 py-3 rounded-xl transition
+           {{ request()->routeIs('petugas.riwayat-peminjaman.*') ?
+           'bg-white text-[#594DC0] font-semibold' :
+           'hover:bg-[#4C42A6]' }}">
+            <x-heroicon-o-document-text class="w-5 h-5" />
+            Riwayat
+        </a>
+
+    </nav>
+
+</aside>

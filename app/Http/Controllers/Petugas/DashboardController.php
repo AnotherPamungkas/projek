@@ -38,7 +38,7 @@ class DashboardController extends Controller
 
         // 2️⃣ Hitung statistik setelah update
         $totalPeminjamanAktif = Peminjaman::where('status', 'dipinjam')->count();
-        $menungguValidasi = Peminjaman::where('status', 'menunggu')->count();
+        $menungguValidasi = Peminjaman::where('status', 'menunggu_validasi')->count();
         $terlambat = Peminjaman::where('status', 'terlambat')->count();
         $totalBuku = Buku::count();
 

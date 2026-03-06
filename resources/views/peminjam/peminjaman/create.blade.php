@@ -7,19 +7,15 @@
     @vite('resources/css/app.css')
 </head>
 
-<body class="bg-gradient-to-br from-gray-100 to-gray-200 min-h-screen">
+<body class="bg-white min-h-screen">
 
     {{-- HEADER --}}
-    <div class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="bg-[#594DC0] text-white shadow-sm sticky top-0 z-50">
         <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-
-
-            <h1 class="font-semibold text-[#09637E]">
+            <h1 class="font-semibold">
                 Form Peminjaman Buku
             </h1>
-
             <div></div>
-
         </div>
     </div>
 
@@ -27,22 +23,25 @@
     <div class="max-w-5xl mx-auto px-6 py-12">
 
         <a href="{{ route('peminjam.buku.detail', $buku->id) }}"
-            class="flex items-center gap-2 text-[#09637E] hover:text-[#088395] transition group mb-6">
+            class="flex items-center gap-2 text-[#4436BA] hover:text-[#7E46CE] transition group mb-6">
 
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 group-hover:-translate-x-1 transition-transform"
-                fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 group-hover:-translate-x-1 transition-transform"
+                fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M15 19l-7-7 7-7" />
             </svg>
 
             <span class="text-lg font-medium">Kembali</span>
         </a>
 
-        <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-[#7E46CE]/20">
 
             <div class="grid grid-cols-1 md:grid-cols-2">
 
                 {{-- COVER --}}
-                <div class="bg-gray-50 flex items-center justify-center p-10">
+                <div class="bg-[#7E46CE]/5 flex items-center justify-center p-10">
 
                     <img src="{{ $buku->cover
                         ? asset('storage/'.$buku->cover)
@@ -55,18 +54,18 @@
 
                     {{-- Alert --}}
                     @if(session('error'))
-                    <div class="bg-red-100 text-red-600 p-3 rounded-lg mb-6 text-sm">
+                    <div class="bg-red-100 text-red-600 p-3 rounded-xl mb-6 text-sm">
                         {{ session('error') }}
                     </div>
                     @endif
 
                     @if($errors->any())
-                    <div class="bg-red-100 text-red-600 p-3 rounded-lg mb-6 text-sm">
+                    <div class="bg-red-100 text-red-600 p-3 rounded-xl mb-6 text-sm">
                         {{ $errors->first() }}
                     </div>
                     @endif
 
-                    <h2 class="text-2xl font-bold text-[#09637E] mb-2">
+                    <h2 class="text-2xl font-bold text-[#4436BA] mb-2">
                         {{ $buku->judul_buku }}
                     </h2>
 
@@ -85,12 +84,15 @@
                             </label>
 
                             <input type="date" name="tanggal_jatuh_tempo"
-                                class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-[#09637E] focus:outline-none transition"
+                                class="w-full border border-[#7E46CE]/30 rounded-xl px-4 py-3
+                                       focus:ring-2 focus:ring-[#7E46CE]
+                                       focus:border-[#4436BA] focus:outline-none transition"
                                 min="{{ date('Y-m-d', strtotime('+1 day')) }}" required>
                         </div>
 
-                        <button type="submit" class="w-full bg-[#09637E] text-white py-3 rounded-xl font-semibold
-                                   hover:bg-[#088395] transition shadow-md hover:shadow-lg">
+                        <button type="submit"
+                            class="w-full bg-[#4436BA] text-white py-3 rounded-xl font-semibold
+                                   hover:bg-[#7E46CE] transition shadow-md hover:shadow-lg">
                             Ajukan Peminjaman
                         </button>
 
